@@ -1,14 +1,14 @@
 # SVG Editor
 
-A web-based editor for SVG **properties** — the things Affinity Designer
-(and similar visual editors) don't expose directly.
+A web-based editor for SVG **properties** — the attribute-level edits
+that most visual SVG editors don't expose directly.
 
 ## Why
 
-Affinity is great for drawing and visual edits, but it hides raw SVG
-attributes from the user. When you need to rename a group, set a custom
-`data-*` attribute, fix a namespace, or restructure the document tree,
-you have to drop down to a text editor. This app is meant to be that
+Visual editors are great for drawing, but they hide raw SVG attributes
+from the user. When you need to rename a group, set a custom `data-*`
+attribute, fix a namespace, or restructure the document tree, you have
+to drop down to a text editor. This app is meant to be that
 text-editor-but-friendlier — focused on the *attribute* layer of SVG,
 not the canvas.
 
@@ -22,6 +22,10 @@ not the canvas.
 - **Flatten transforms** — bake `transform="matrix(...)"` / `translate` / `rotate`
   into the children's actual coordinates and drop the attribute, so the
   geometry is clean for downstream tools that don't honor transforms
+- **Strip Affinity / Serif export metadata** — remove the `serif:*` and
+  `affinity:*` namespaced attributes and the `xmlns:serif="..."` declaration
+  that Affinity Designer inserts into exported SVGs, leaving a clean
+  vendor-neutral file
 - Live preview of changes
 - Save / export the edited SVG
 
